@@ -1,31 +1,33 @@
-# Maritime Border Delimiter (UNCLS)
+# Maritime Border Delimiter
 
-A Python command-line application built for the **Design of Algorithms** course to calculate and plot maritime border delimitation proposals based on United Nations Convention on the Law of the Sea (UNCLS) guidelines.
-
-The tool processes seabed geological coordinates, constructs polygon delimitations subject to maximum distance constraints, and generates interactive map visualizations.
+A command-line tool, written for the **Design of Algorithms** course (Minor in Computer Science, Instituto Superior Técnico), that proposes maritime border delimitations from seabed survey points, following the UN Convention on the Law of the Sea (UNCLOS).
 
 ---
 
-## Features & Abstract Data Types (ADTs)
+## What it does
 
-* **Geographic Data Handling (`Point`, `ValidPoints`):** Parses tab-separated point data (`id`, `latitude`, `longitude`)[cite: 1] and computes geodesic distances (in nautical miles) and planar projections.
-* **Boundary Management (`Delimitation`):** Models complete or incomplete polygon borders, evaluating areas via the Shoelace formula, verifying self-intersection, and checking segment crossings.
-* **Algorithms:**
-* **Convex Hull (`ConvexHull`):** Calculates the outer bounding polygon when no distance restriction is applied.
-* **Optimal Delimitation (`OptimalDelimitation`):** Employs an altered Depth-First Search (DFS) over a graph representation to maximize polygon area under a maximum distance constraint.
-* **Approximate Delimitation (`ApproxDelimitation`):** A time-efficient heuristic for generating valid delimitations on larger datasets[cite: 1, 2].
-* **Map Visualization (`FileHandler`):** Renders point sets and boundaries onto interactive HTML maps using `folium`[cite: 1, 2], alongside `matplotlib` plotting capabilities[cite: 1, 2].
+Given a file of seabed points (ID, latitude, longitude), the tool draws a polygon border around them and reports its area. It can do this in three ways:
 
----
+- **Convex hull:** the outer boundary of all points, with no distance limit
+- **Optimal delimitation:** the largest-area polygon in which no two consecutive points are further apart than a maximum distance, found with a modified depth-first search over a graph of the points
+- **Approximate delimitation:** a faster heuristic for larger datasets
 
-## Dependencies
+It measures distances in nautical miles (geodesic), computes areas with the shoelace formula, checks that borders don't cross themselves, and saves the result as an interactive HTML map with `folium`.
 
-* `Python 3.x`
-* `geopy`
-* `folium`
-* `matplotlib`
-* `pythonds3`
+## Running it
 
-Install required dependencies via pip:
 ```bash
 pip install geopy folium matplotlib pythonds3
+python maritime_border_delimiter.py
+```
+
+Then type commands:
+
+| Command | What it does |
+| :--- | :--- |
+| `import_points <file>` | Loads a tab-separated file of points (`id`, `latitude`, `longitude`) |
+| `draw_hull` | Convex hull, with its area and run time |
+| `draw_optimal_delimitation` | Largest-area border under the distance limit |
+| `draw_approx_delimitation` | Faster approximate border |
+| `make_map` | Saves an HTML map of the points and current border |
+| `quit` | Exits |
